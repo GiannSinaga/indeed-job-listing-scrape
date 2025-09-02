@@ -20,8 +20,8 @@ This data contains :
 
 📌Required modules :
 
-pip install undetected-chromedriver
-pip install Beautifulsoup4
-pip install Selenium
+- pip install undetected-chromedriver
+- pip install Beautifulsoup4
+- pip install Selenium
 
 I hope it can help people who need it, and I apologize for the shortcomings.
