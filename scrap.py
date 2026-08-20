@@ -15,7 +15,7 @@ def scrape_indeed(keyword, location, max_pages=3):
     options.add_argument("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/5.36 (KHTML, like Gecko) Chrome/115.0.0.0 Safari/537.36")
     options.add_argument("--disable-popup-blocking")
 
-    driver = uc.Chrome(options=options)
+    driver = uc.Chrome(options=options, version_main=151)
     results = []
     base_url = "https://id.indeed.com"
 
