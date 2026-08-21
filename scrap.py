@@ -8,7 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
-def scrape_indeed(keyword, location, max_pages=3):
+def scrape_indeed(keyword, location, max_pages=10):
 
     options = uc.ChromeOptions()
     options.add_argument("--window-size=1280,800")
@@ -95,21 +95,6 @@ def scrape_indeed(keyword, location, max_pages=3):
     return results
 
 
-keyword = input("Enter Keyword : ")  # Input the keyword here
-location = input("Enter the location (e.g., Jakarta) : ")  # Input the location here
 
-data = scrape_indeed(keyword, location, max_pages=3) 
-print(f"Total data: {len(data)}")
-
-
-
-# Save to CSV
-with open("vacancies_indeed.csv", "w", newline="", encoding="utf-8") as file:
-    writer = csv.DictWriter(file, fieldnames=["Job Title", "Company Name", "Location","Job Description"])
-    writer.writeheader()
-    writer.writerows(data)
-
-print("Dataset saved to vacancies_indeed.csv")
-#
 
 
