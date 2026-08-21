@@ -16,19 +16,19 @@ max_pages = st.number_input("Halaman maksimum", min_value=1, max_value=10, value
 
 button = st.button("Scrape", type="primary")
 
+
 if button:
     if keyword == "" or location == "":
         st.warning("Anda wajib mengisi kedua kolom.")
     else:
-        st.info("Scraping data, mohon tunggu.\n"
-               "Membuka browser, silahkan selesaikan captcha/verification jika muncul di browser.")
-        with st.spinner("Scraping data. Klik tombol enter di terminal anda jika sudah menyelesaikan captcha/verification di browser."):
-           data = scrape_indeed(keyword, location, max_pages)
+        st.info("Membuka browser, silahkan selesaikan captcha/verification jika muncul di browser.")
+        with st.spinner("Scraping data. Klik enter di terminal anda untuk memulai."):
+           data = scrape_indeed(keyword, location, max_pages) #Proses Scraping
            
 
         if data:
             df = pd.DataFrame(data)
-            st.success(f"Scraping selesai. Total data: {len(data)}")
+            st.success(f"Scraping selesai! ✅")
             st.dataframe(df, use_container_width=True)
 
             csv = df.to_csv(index=False).encode("utf-8")
@@ -42,3 +42,17 @@ if button:
 
         else:
             st.warning("Tidak ada data yang ditemukan.")
+
+        col1,col2,col3 = st.columns(3)
+        with col1:
+            st.metric("Total Lowongan", len(data))
+        with col2:
+            st.metric("Jumlah Perusahaan", df['Company Name'].nunique())
+        with col3:
+            st.metric("Jumlah Lokasi", df['Location'].nunique())
+
+        st.subheader("Top 5 Perusahaan dengan Lowongan Terbanyak")
+        top_companies = df['Company Name'].value_counts().head(5)
+        st.bar_chart(top_companies)
+
+        
