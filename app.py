@@ -4,7 +4,7 @@ from scrap import scrape_indeed
 
 st.set_page_config(page_title="Scrape")
 
-st.title("Indeed Job Listing Scraper")
+st.title(":blue[Indeed] Job Listing Scraper")
 
 st.write("Cari nama lowongan dan lokasi.")
 
@@ -14,7 +14,14 @@ location = st.text_input("Lokasi", placeholder='e.g. Jakarta')
 
 max_pages = st.number_input("Halaman maksimum", min_value=1, max_value=10, value=1)
 
-button = st.button("Scrape", type="primary")
+col1, col2 = st.columns([5, 1])
+
+with col2:
+    button = st.button(
+        "Scrape",
+        type="secondary",
+        use_container_width=True,
+    )
 
 
 if button:
@@ -53,6 +60,13 @@ if button:
 
         st.subheader("Top 5 Perusahaan dengan Lowongan Terbanyak")
         top_companies = df['Company Name'].value_counts().head(5)
-        st.bar_chart(top_companies)
+        st.bar_chart(top_companies, color="#30AFFF")
+
+
+
+
+
+
+
 
         

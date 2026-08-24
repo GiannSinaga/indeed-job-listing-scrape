@@ -79,6 +79,10 @@ def scrape_indeed(keyword, location, max_pages=10):
                         job_description = desc_tag.get_text(strip=True)
                 except Exception as e:
                     print(f"Can't find the description. Error: {e}")
+
+                # try: 
+                #     skills_tag = detail.soup.select_one("")
+
                 
                 driver.close()
                 driver.switch_to.window(original_window)
@@ -88,6 +92,7 @@ def scrape_indeed(keyword, location, max_pages=10):
                 "Company Name": company_name,
                 "Location": job_location,
                 "Job Description": job_description
+                # "Skills Required": skills_required
             })
             time.sleep(1)
 
